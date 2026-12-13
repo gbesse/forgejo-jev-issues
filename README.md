@@ -36,3 +36,12 @@ python3 -m unittest discover -s tests -v
 Para recibir un webhook real, configura `FORGEJO_WEBHOOK_SECRET` y `TYPESAFE_API_KEY`, luego ejecuta `python3 app.py --config examples/config.json`. El servidor solo escucha en `127.0.0.1:8090`: utiliza un proxy TLS delante. Para permitir escrituras, configura además `FORGEJO_URL`, `FORGEJO_API_TOKEN`, los identificadores de etiquetas del repositorio y `FORGEJO_APPLY=1`. Prueba primero sin esa opción. No se ha probado con un host Forgejo ni con un servicio Jev real.
 
 [Forgejo Actions events](https://forgejo.org/docs/latest/user/actions/reference/) · [compatible label API](https://docs.gitea.com/api/1.27/operations/issue-add-label/). Independent project, unaffiliated with Forgejo or TypeSafe.
+
+
+## Mise à jour / Update / Actualización
+
+Un corps Forgejo de mauvais type est rejeté même si sa valeur est falsy. Un corps absent reste accepté.
+
+Reject falsy non-text issue bodies while accepting missing bodies.
+
+Rechazar cuerpos de incidencia falsy que no sean texto y aceptar cuerpos ausentes.

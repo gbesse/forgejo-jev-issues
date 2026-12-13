@@ -77,7 +77,9 @@ def issue_event(event, expected_repository):
     number = issue.get("number")
     if isinstance(number, bool) or not isinstance(number, int) or number < 1:
         raise InvalidEvent("invalid_issue_number")
-    title, body = issue.get("title"), issue.get("body") or ""
+    title, body = issue.get("title"), issue.get("body")
+    if body is None:
+        body = ""
     if not isinstance(title, str) or not isinstance(body, str) or not title.strip() or len(title) + len(body) > 16000:
         raise InvalidEvent("invalid_issue_text")
     return owner, repo, number, title + "\n" + body
